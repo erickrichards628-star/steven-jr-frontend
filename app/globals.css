@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #C89B3C;
+  --gold-light: #E8C060;
+  --gold-dark: #A07828;
+  --black: #111111;
+  --white: #FFFFFF;
+  --gray-soft: #F5F5F5;
+  --gray-mid: #E5E5E5;
+  --gray-dark: #888888;
+  --beige: #F5ECD7;
+  --beige-dark: #E8D5B0;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 6.7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6.7%;
+    --primary: 0 0% 6.7%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 6.7%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 38 56% 50%;
+    --accent-foreground: 0 0% 6.7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 38 56% 50%;
+    --chart-1: 38 56% 50%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.375rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-white text-[#111111] antialiased;
+    font-family: var(--font-jost), sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cormorant), serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C89B3C;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A07828;
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C89B3C 0%, #E8C060 50%, #A07828 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-dark {
+  background: rgba(17, 17, 17, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(200, 155, 60, 0.2);
+}
+
+/* Gold shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #C89B3C 0%, #E8C060 25%, #C89B3C 50%, #A07828 75%, #C89B3C 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Luxury button */
+.btn-luxury {
+  @apply relative overflow-hidden bg-[#C89B3C] text-white font-medium tracking-widest uppercase text-xs px-8 py-4 transition-all duration-300;
+}
+.btn-luxury::before {
+  content: '';
+  @apply absolute inset-0 bg-[#111111] translate-x-[-100%] transition-transform duration-300;
+}
+.btn-luxury:hover::before {
+  @apply translate-x-0;
+}
+.btn-luxury span {
+  @apply relative z-10;
+}
+
+/* Smooth page transitions */
+.page-transition {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Product card hover */
+.product-card {
+  @apply transition-all duration-500;
+}
+.product-card:hover {
+  @apply -translate-y-2;
+  box-shadow: 0 20px 60px rgba(200, 155, 60, 0.15);
+}
+
+/* Section divider */
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C89B3C, transparent);
+}
+
+/* Swiper styles */
+.swiper-pagination-bullet {
+  background: #C89B3C !important;
+}
+.swiper-button-next,
+.swiper-button-prev {
+  color: #C89B3C !important;
+}
+
+/* Loading skeleton */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+}
+
+/* Scroll progress */
+.scroll-progress {
+  @apply fixed top-0 left-0 h-[3px] bg-[#C89B3C] z-[9999] transition-all duration-100;
+}
+
+/* Custom range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: #E5E5E5;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #C89B3C;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #C89B3C;
+}
+
+/* Luxury section heading */
+.section-label {
+  @apply text-[#C89B3C] uppercase tracking-[0.3em] text-xs font-medium mb-3;
+  font-family: var(--font-jost), sans-serif;
+}
+
+.section-title {
+  @apply text-[#111111] leading-tight;
+  font-family: var(--font-cormorant), serif;
+}
+
+/* Image overlay */
+.img-hover-zoom {
+  @apply overflow-hidden;
+}
+.img-hover-zoom img {
+  @apply transition-transform duration-700 ease-out;
+}
+.img-hover-zoom:hover img {
+  @apply scale-110;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 20s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Chat bubble */
+.chat-bubble-in {
+  animation: bubbleIn 0.3s ease-out;
+}
+@keyframes bubbleIn {
+  from { opacity: 0; transform: scale(0.8) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Admin sidebar */
+.admin-sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200;
+}
+.admin-sidebar-item.active {
+  @apply bg-[#C89B3C] text-white;
+}
+.admin-sidebar-item:not(.active) {
+  @apply text-gray-600 hover:bg-gray-100;
+}
+
+/* Toast */
+.toast-success {
+  @apply border-l-4 border-green-500;
+}
+.toast-error {
+  @apply border-l-4 border-red-500;
+}

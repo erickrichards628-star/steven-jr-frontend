@@ -1,0 +1,19 @@
+'use client';
+
+import { FormEvent, useState } from 'react';
+import { Package, Truck, Home, Check, MapPin } from 'lucide-react';
+import { apiGet } from '@/lib/api';
+
+interface TrackingEvent { id: string; status: string; label: string; description?: string; occurredAt: string }
+interface TrackingOrder { orderNumber: string; trackingNumber?: string; status: string; createdAt: string; shippingAddress: string; items: Array<{ image?: string; name: string; quantity: number; price: number }> ; shipment?: { events: TrackingEvent[] } }
+const iconFor = (status: string) => status.includes('DELIVER') ? Home : status.includes('SHIP') ? Truck : status.includes('PROCESS') ? Package : Check;
+
+export default function TrackingPage() {
+  const [orderNumber, setOrderNumber] = useState('');
+  const [order, setOrder] = useState<TrackingOrder | null>(null);
+  const [error, setError] = useState('');
+  const track = async (event: FormEvent) => { event.preventDefault(); if (!orderNumber.trim()) return; setError(''); try { setOrder(await apiGet<TrackingOrder>(`/orders/track/${encodeURIComponent(orderNumber.trim())}`)); } catch (requestError) { setOrder(null); setError(requestError instanceof Error ? requestError.message : 'Order not found'); } };
+  const events = order?.shipment?.events?.length ? order.shipment.events : order ? [{ id: order.orderNumber, status: order.status, label: order.status, occurredAt: order.createdAt }] : [];
+
+  return <div className="p-6 lg:p-8"><h1 className="font-serif text-3xl font-bold mb-6">Order Tracking</h1><form onSubmit={track} className="bg-white rounded-2xl border border-gray-100 p-6 mb-6"><label className="text-sm font-medium mb-2 block">Enter Order Number</label><div className="flex gap-2"><input type="text" required value={orderNumber} onChange={(event) => setOrderNumber(event.target.value)} placeholder="SJNR-00000000" className="flex-1 px-4 py-3 border border-gray-200 rounded-lg" /><button className="btn-luxury"><span>Track</span></button></div>{error && <p className="text-sm text-red-600 mt-3">{error}</p>}</form>{order && <div className="bg-white rounded-2xl border border-gray-100 p-6"><div className="flex items-center justify-between mb-6"><div><p className="text-sm text-gray-500">Order</p><p className="font-semibold text-lg">{order.orderNumber}</p></div><div className="text-right"><p className="text-sm text-gray-500">Tracking Number</p><p className="font-mono font-semibold">{order.trackingNumber || '—'}</p></div></div><div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-8">{events.map((event, index) => { const Icon = iconFor(event.status); return <div key={event.id} className="text-center"><div className="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2 bg-[#C89B3C] text-white"><Icon className="w-5 h-5" /></div><p className="text-xs font-medium">{event.label}</p><p className="text-xs text-gray-400">{new Date(event.occurredAt).toLocaleDateString()}</p>{index < events.length - 1 && <div className="h-0.5 mt-2 bg-[#C89B3C]" />}</div>; })}</div><h3 className="font-medium mb-3">Items in this order:</h3><div className="space-y-3">{order.items.map((item, index) => <div key={`${item.name}-${index}`} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><img src={item.image || ''} alt={item.name} className="w-12 h-12 rounded-lg object-cover" /><div className="flex-1"><p className="text-sm font-medium">{item.name}</p><p className="text-xs text-gray-500">Qty: {item.quantity}</p></div><p className="font-semibold text-sm">KSh {(Number(item.price) * item.quantity).toLocaleString()}</p></div>)}</div><div className="mt-6 p-4 bg-blue-50 rounded-lg flex items-center gap-3"><MapPin className="w-5 h-5 text-blue-600" /><div><p className="text-sm font-medium">Delivery Address</p><p className="text-sm text-gray-600">{order.shippingAddress}</p></div></div></div>}</div>;
+}
