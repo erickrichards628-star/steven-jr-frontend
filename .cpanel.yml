@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH="$HOME/public_html"
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - /bin/cp -R frontend/. "$DEPLOYPATH"/
+    - cd "$DEPLOYPATH" && corepack pnpm install --frozen-lockfile && corepack pnpm run build
